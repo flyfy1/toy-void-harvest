@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { MoreMenu } from './components/MoreMenu'
 import { applyMeta, t } from './i18n'
 import { startAnalytics, track } from './analytics'
-import { landing, peakEvery, trackLanding } from './share'
+import { arrive, landing, peakEvery, trackLanding } from './share'
 import { Tag } from './components/Tag'
 
 /** a challenge link's time (pop and void carry the sender's seconds as `t`) */
@@ -24,6 +24,8 @@ export default function App() {
     applyMeta('void')
     startAnalytics('void')
     trackLanding()
+    // a portal visit (chop's slice under the fridge, scoop's seed): a tag where a challenger's would sit, on void's dark slip
+    arrive('void', ['top-14', 'bg-[#07060F] text-[#A5F3FC] font-medium'])
     let clears = 0
     let last: HTMLCanvasElement | null = null
     return startGame(
